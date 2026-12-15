@@ -23,6 +23,7 @@ function Profile() {
   useEffect(() => {
     fetchProfile();
     fetchUserPosts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profileId]);
 
   const fetchProfile = async () => {
@@ -66,16 +67,16 @@ function Profile() {
   };
 
   const handleFollow = async () => {
-    try {
-      const res = await axios.put(`http://localhost:5001/api/users/${profileId}/follow`, {}, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      setIsFollowing(!isFollowing);
-      fetchProfile();
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  try {
+    await axios.put(`http://localhost:5001/api/users/${profileId}/follow`, {}, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    setIsFollowing(!isFollowing);
+    fetchProfile();
+  } catch (err) {
+    console.log(err);
+  }
+};
 
   return (
     <div>

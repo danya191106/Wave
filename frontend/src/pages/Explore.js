@@ -6,7 +6,6 @@ import { useLanguage } from '../context/LanguageContext';
 import BottomNav from '../components/BottomNav';
 
 function Explore() {
-  const { t } = useLanguage();
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {

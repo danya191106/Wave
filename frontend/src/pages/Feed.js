@@ -17,6 +17,7 @@ function Feed() {
 
   useEffect(() => {
     fetchPosts();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchPosts = async () => {

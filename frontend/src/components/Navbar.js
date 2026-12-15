@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 
 function Navbar() {
-  const { t } = useLanguage();
   const user = JSON.parse(localStorage.getItem('user'));
 
   return (
