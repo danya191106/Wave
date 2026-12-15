@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Navbar from '../components/Navbar';
 import PostCard from '../components/PostCard';
-import { useLanguage } from '../context/LanguageContext';
 import BottomNav from '../components/BottomNav';
 
 function Explore() {
