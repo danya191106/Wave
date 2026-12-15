@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { FaHeart, FaRegHeart, FaComment } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
+import { FaHeart, FaRegHeart, FaComment, FaTrash } from 'react-icons/fa';
+import { useLanguage } from '../context/LanguageContext';
 
 function PostCard({ post, onUpdate }) {
   const { t } = useLanguage();
@@ -38,22 +38,41 @@ function PostCard({ post, onUpdate }) {
     }
   };
 
+  const handleDelete = async () => {
+    if (!window.confirm('Are you sure you want to delete this post?')) return;
+    try {
+      await axios.delete(`http://localhost:5001/api/posts/${post._id}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      window.location.reload();
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   return (
     <div className="post-card">
-      <div className="d-flex align-items-center mb-3">
-        {post.user?.profilePic ? (
-          <img src={post.user.profilePic} alt="" className="rounded-circle me-2" style={{ width: '40px', height: '40px', objectFit: 'cover' }} />
-        ) : (
-          <div className="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px', fontWeight: 'bold' }}>
-            {post.user?.username?.charAt(0).toUpperCase()}
+      <div className="d-flex align-items-center justify-content-between mb-3">
+        <div className="d-flex align-items-center">
+          {post.user?.profilePic ? (
+            <img src={post.user.profilePic} alt="" className="rounded-circle me-2" style={{ width: '40px', height: '40px', objectFit: 'cover' }} />
+          ) : (
+            <div className="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px', fontWeight: 'bold' }}>
+              {post.user?.username?.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <div>
+            <Link to={`/profile/${post.user?._id}`} className="text-decoration-none" style={{ color: 'var(--text-color)' }}>
+              <h6 className="mb-0 fw-bold">{post.user?.username}</h6>
+            </Link>
+            <small style={{ color: '#94a3b8' }}>{new Date(post.createdAt).toLocaleString()}</small>
           </div>
-        )}
-        <div>
-         <Link to={`/profile/${post.user?._id}`} className="text-decoration-none" style={{ color: 'var(--text-color)' }}>
-  <h6 className="mb-0 fw-bold">{post.user?.username}</h6>
-</Link>
-        <small style={{ color: '#94a3b8' }}>{new Date(post.createdAt).toLocaleString()}</small>  
         </div>
+        {user?.id === post.user?._id && (
+          <button className="btn btn-sm btn-link text-danger" onClick={handleDelete}>
+            <FaTrash />
+          </button>
+        )}
       </div>
 
       {post.content && <p className="mb-3" style={{ fontSize: '1.05rem' }}>{post.content}</p>}

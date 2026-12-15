@@ -79,4 +79,22 @@ router.post('/:id/comment', auth, async (req, res) => {
     }
 });
 
+// Delete Post
+router.delete('/:id', auth, async (req, res) => {
+    try {
+        const post = await Post.findById(req.params.id);
+        if (!post) return res.status(404).json({ message: 'Post not found' });
+
+        // Only owner can delete
+        if (post.user.toString() !== req.user.id) {
+            return res.status(401).json({ message: 'Not authorized' });
+        }
+
+        await post.deleteOne();
+        res.json({ message: 'Post deleted' });
+    } catch (err) {
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+
 module.exports = router;
